@@ -83,7 +83,7 @@ function NextSteps(props: { npub: string }) {
               nos2x
             </a>
             <a
-              href="https://getalby.com/products/browser-extension"
+              href="https://getalby.com/alby-extension"
               target="_blank"
               class="text-xs bg-secondary/10 dark:bg-dotcom-light/10 text-secondary dark:text-dotcom-light px-2 py-1 rounded hover:bg-secondary/20 dark:hover:bg-dotcom-light/20 transition"
             >

@@ -3,7 +3,9 @@ import { getPublicKey, finalizeEvent } from "@nostr/tools/pure"
 import { nsecEncode, npubEncode, neventEncode, NEvent } from "@nostr/tools/nip19"
 import { BlossomClient } from "@nostr/tools/nipb7"
 import { PlainKeySigner } from "@nostr/tools/signer"
-import { pool } from "@nostr/gadgets/global"
+import { SimplePool } from "@nostr/tools/pool"
+
+const pool = new SimplePool()
 
 function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => void) }) {
   // eslint-disable-next-line solid/reactivity
@@ -22,12 +24,15 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
   const [keysDownloaded, setKeysDownloaded] = createSignal(false)
   const [profileName, setProfileName] = createSignal("")
   const [profileImage, setProfileImage] = createSignal<File | null>(null)
-  const profileImageUrl = createMemo(() => profileImage() && URL.createObjectURL(profileImage()))
+  const profileImageUrl = createMemo(() => {
+    const image = profileImage()
+    return image ? URL.createObjectURL(image) : undefined
+  })
   const [isPublishing, setIsPublishing] = createSignal(false)
   const [profilePublishSuccess, setProfilePublishSuccess] = createSignal(false)
   const [profilePublishError, setProfilePublishError] = createSignal("")
   const [noteText, setNoteText] = createSignal(
-    "hello world, I just made this account on https://nostr.com! #introductions"
+    "hello world, I just made this account on https://nostr.org! #introductions"
   )
   const [isPublishingNote, setIsPublishingNote] = createSignal(false)
   const [notePublishSuccess, setNotePublishSuccess] = createSignal<false | true | NEvent>(false)
@@ -68,7 +73,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
           <h3 class="text-xl font-bold text-primary dark:text-white mb-2">Your Nostr Account</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300">
             This <code class="font-semibold">nsec</code> was generated on your computer and is
-            impossible to guess it. It cannot be recovered if it's lost.
+            impossible to guess. It cannot be recovered if it's lost.
           </p>
         </div>
       </Show>
@@ -98,9 +103,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
               </div>
               <h3 class="text-xl font-bold text-primary dark:text-white mb-2">Note Published!</h3>
               <p class="text-sm text-primary-lighter dark:text-gray-300">
-                Your note was published to your relays (
-                {writeRelays.map(r => r.replace("wss://", "")).join(", ")}) and can be seen by
-                anyone.
+                Your note was published and can be seen by anyone.
               </p>
             </div>
           </Match>
@@ -137,7 +140,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
               <Show when={nsec}>
                 <button
                   onClick={() => {
-                    if (copyResult["nsec"] === undefined) copyToClipboard(nsec, "nsec")
+                    if (copyResult().nsec === null) copyToClipboard(nsec, "nsec")
                   }}
                   class="cursor-pointer h-10 w-10 flex items-center justify-center bg-secondary dark:bg-dotcom-light text-white dark:text-dotcom-dark border border-secondary dark:border-dotcom-light hover:opacity-90 rounded-xl transition"
                   title="Copy to clipboard"
@@ -174,7 +177,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
             <Show when={npub}>
               <button
                 onClick={() => {
-                  if (copyResult["npub"] === undefined) copyToClipboard(npub, "npub")
+                  if (copyResult().npub === null) copyToClipboard(npub, "npub")
                 }}
                 class="h-10 w-10 flex items-center justify-center bg-secondary dark:bg-dotcom-light text-white dark:text-dotcom-dark border border-secondary dark:border-dotcom-light hover:opacity-90 rounded-xl transition"
                 title="Copy to clipboard"
@@ -219,6 +222,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
                         ) as HTMLInputElement
                         if (input) input.value = ""
                       }}
+                      aria-label="Remove picture"
                       class="cursor-pointer absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-600 transition"
                     >
                       ×
@@ -300,7 +304,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
           {/* View Profile Button (shown after success) */}
           <Show when={profilePublishSuccess()}>
             <a
-              href={`https://nostr.band/${npub}`}
+              href={`https://njump.me/${npub}`}
               target="_blank"
               class="w-full inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-white dark:text-dotcom-dark bg-secondary dark:bg-dotcom-light rounded-xl hover:opacity-90 transition shadow-sm"
             >
@@ -333,7 +337,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
                   onInput={e => setNoteText(e.target.value)}
                   rows="3"
                   class="w-full px-3 py-2 text-sm bg-white dark:bg-primary-lighter border border-secondary dark:border-dotcom-light rounded-xl text-primary dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-secondary/20 dark:focus:ring-dotcom-light/20 focus:border-secondary dark:focus:border-dotcom-light transition resize-none"
-                  placeholder="Write your introduction post..."
+                  placeholder="Write your introduction note..."
                 />
                 <Show when={notePublishError()}>
                   <div class="text-red-500 text-sm mt-1">{notePublishError()}</div>
@@ -351,7 +355,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
                   >
                     <span class="material-symbols-outlined mr-2 text-lg">send</span>
                   </Show>
-                  <span>{isPublishingNote() ? "Publishing..." : "Publish Post"}</span>
+                  <span>{isPublishingNote() ? "Publishing..." : "Publish Note"}</span>
                 </button>
               </div>
             </div>
@@ -385,7 +389,7 @@ function Account(props: { secretKey: Uint8Array; showNextSteps: null | (() => vo
           {/* Next Steps Button (shown before download and not showing next steps) */}
           <Show when={props.showNextSteps !== null}>
             <button
-              onClick={() => props.showNextSteps()}
+              onClick={() => props.showNextSteps?.()}
               class="cursor-pointer w-full inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-white dark:text-dotcom-dark bg-secondary dark:bg-dotcom-light rounded-xl hover:opacity-90 transition shadow-sm"
             >
               {notePublishSuccess() ? "Keep using Nostr" : "Next Steps"}
@@ -407,7 +411,7 @@ Public Key (npub): ${npub}
 IMPORTANT: Keep your secret key (nsec) safe and private!
 Your public key (npub) should be shared with others so they know who you are on Nostr.
 
-Generated on: ${new Date().toLocaleString()} on https://nostr.com/
+Generated on: ${new Date().toLocaleString()} on https://nostr.org/
 `
 
     const blob = new Blob([keyData], { type: "text/plain" })
@@ -419,7 +423,7 @@ Generated on: ${new Date().toLocaleString()} on https://nostr.com/
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 60_000)
 
     setKeysDownloaded(true)
   }
@@ -452,6 +456,7 @@ Generated on: ${new Date().toLocaleString()} on https://nostr.com/
           try {
             const desc = await blossom.uploadBlob(profileImage()!)
             imageUrl = desc?.url
+            if (imageUrl) break
           } catch (err) {
             console.warn("failed to upload to", server, err)
           }
@@ -505,12 +510,7 @@ Generated on: ${new Date().toLocaleString()} on https://nostr.com/
               created_at: Math.floor(Date.now() / 1000),
               tags: [
                 ...writeRelays.map(relay => ["r", relay, "write"]),
-                ...[
-                  "wss://nostrelites.org",
-                  "wss://wot.nostr.net",
-                  "wss://nostr.wine",
-                  "wss://nostr.lol"
-                ].map(relay => ["r", relay, "read"])
+                ...["wss://nos.lol", "wss://relay.primal.net"].map(relay => ["r", relay, "read"])
               ],
               content: ""
             },
@@ -543,7 +543,7 @@ Generated on: ${new Date().toLocaleString()} on https://nostr.com/
 
       await Promise.any(
         pool.publish(
-          writeRelays,
+          [...writeRelays, "nos.lol", "relay.primal.net"],
           finalizeEvent(
             {
               kind: 10063,
@@ -573,7 +573,7 @@ Generated on: ${new Date().toLocaleString()} on https://nostr.com/
     setNotePublishError("")
 
     try {
-      const writeRelays = ["nostr.mom", "relay.damus.io", "relay.primal.net"]
+      const noteRelays = [...writeRelays, "wss://relay.primal.net"]
       const note = finalizeEvent(
         {
           kind: 1,
@@ -585,13 +585,13 @@ Generated on: ${new Date().toLocaleString()} on https://nostr.com/
       )
 
       await Promise.any(
-        pool.publish([...writeRelays, "wss://relay.nos.social", "wss://nos.lol"], note)
+        pool.publish([...noteRelays, "wss://relay.nos.social", "wss://nos.lol"], note)
       )
 
-      setNotePublishSuccess(neventEncode({ id: note.id, relays: writeRelays, author: publicKey }))
+      setNotePublishSuccess(neventEncode({ id: note.id, relays: noteRelays, author: publicKey }))
     } catch (error) {
-      console.error("Error publishing introduction post:", error)
-      setNotePublishError("Failed to publish post. Please try again.")
+      console.error("Error publishing introduction note:", error)
+      setNotePublishError("Failed to publish note. Please try again.")
     } finally {
       setIsPublishingNote(false)
     }

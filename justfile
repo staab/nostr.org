@@ -7,7 +7,7 @@ build:
   rm -rf dist/
   mkdir dist/
   NODE_ENV=production node build.js
-  cp index.html dist/
+  sed '/for development/d; /src\/base.css/d' index.html > dist/index.html
   cp CNAME dist/
   cp -r public/* dist/
   touch dist/.nojekyll

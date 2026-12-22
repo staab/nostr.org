@@ -1,7 +1,7 @@
 import { createSignal, Match, onMount, Show, Switch } from "solid-js"
 import { generateSecretKey, getPublicKey } from "@nostr/tools/pure"
 import { npubEncode } from "@nostr/tools/nip19"
-import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js"
+import { bytesToHex, hexToBytes } from "@nostr/tools/utils"
 import Account from "./Account"
 import NextSteps from "./NextSteps"
 
@@ -29,6 +29,7 @@ function App(props: { onClose: () => void }) {
     <>
       <button
         onClick={() => props.onClose()}
+        aria-label="Close"
         class="cursor-pointer absolute top-4 right-4 p-2 text-primary-lighter dark:text-gray-400 hover:text-primary dark:hover:text-gray-200 transition z-50"
       >
         <span class="material-symbols-outlined text-lg">close</span>

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=family=Lexend:wght@100..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap");
 
 @import "tailwindcss";
 
@@ -139,4 +139,18 @@ html {
 /* Dark mode override */
 .dark .screenshots-container::after {
   background: linear-gradient(to top, #0f172a 0%, rgba(15, 23, 42, 0.95) 40%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal-slow,
+  .scroll-reveal-stagger {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

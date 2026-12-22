@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nostr - Notes and Other Stuff Transmitted by Relays</title>
+    <meta
+      name="description"
+      content="Nostr is an inclusive communication commons: a simple standard for clients and servers that can be used to spread information freely."
+    />
+    <link rel="canonical" href="https://nostr.org/" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nostr.org/" />
+    <meta property="og:title" content="Nostr - Notes and Other Stuff Transmitted by Relays" />
+    <meta property="og:description" content="An open social protocol with a chance of working" />
     <!---->
 
     <!-- for production -->
@@ -17,7 +27,12 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
       rel="stylesheet"
     />
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"
+      integrity="sha384-xIMl+lkjsDN8G/RIDBscY4bn6EwDgUiYfxXAt02gtaARqjJCvekwd9j1fMnY6n5x"
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body
     class="font-sans bg-background-light dark:bg-dotcom-dark text-primary dark:text-white"
@@ -33,8 +48,8 @@
           <a href="#/.com-services" class="text-dotcom-light brightness-[80%] font-semibold"
             >Support</a
           >
-          <a href="https://nostrapps.com/" target="_blank">Apps</a>
-          <a href="https://nostr.band" target="_blank" class="hidden md:block">Explore</a>
+          <a href="https://explore.nostr.org/apps/" target="_blank">Apps</a>
+          <a href="https://explore.nostr.org/" target="_blank" class="hidden md:block">Explore</a>
           <a href="https://github.com/nostr-protocol/nips" target="_blank" class="hidden md:block"
             >Spec</a
           >
@@ -119,12 +134,20 @@
       </div>
 
       <!-- Screenshot -->
-      <img
-        class="hidden sm:block max-w-2xl md:max-w-3xl absolute left-0 top-5 rounded-xl shadow-lg transition duration-500 opacity-90 hover:opacity-100 hover:z-20 cursor-pointer"
-        @click="window.open('https://coracle.social')"
-        src="/screenshots/coracle.png"
-        title="the Coracle client"
-      />
+      <a
+        href="https://zapstore.dev/"
+        target="_blank"
+        class="hidden sm:block absolute left-0 top-5 transition duration-500 opacity-90 hover:opacity-100 hover:z-20"
+        title="the Zapstore app store"
+      >
+        <img
+          class="w-2xl md:w-3xl max-w-none h-auto rounded-xl shadow-lg"
+          src="/screenshots/zapstore.webp"
+          width="1280"
+          height="800"
+          alt="the Zapstore app store"
+        />
+      </a>
 
       <!-- iframe -->
       <div
@@ -133,8 +156,8 @@
       >
         <iframe
           class="hidden sm:block w-xl md:w-2xl h-130 rounded-xl shadow-lg"
-          src=""
           :src="url"
+          loading="lazy"
           title="the grimoire client"
         >
         </iframe>
@@ -142,22 +165,22 @@
           :href="url"
           target="_blank"
           class="absolute top-0 left-0 right-0 h-10 z-10 cursor-pointer"
-          title="Open Chachi client"
-          aria-label="Open Chachi client"
+          title="Open Grimoire client"
+          aria-label="Open Grimoire client"
         ></a>
         <a
           :href="url"
           target="_blank"
           class="absolute top-0 left-0 bottom-0 w-10 z-10 cursor-pointer"
-          title="Open Chachi client"
-          aria-label="Open Chachi client"
+          title="Open Grimoire client"
+          aria-label="Open Grimoire client"
         ></a>
         <a
           :href="url"
           target="_blank"
           class="absolute top-0 right-0 bottom-0 w-10 z-10 cursor-pointer"
-          title="Open Chachi client"
-          aria-label="Open Chachi client"
+          title="Open Grimoire client"
+          aria-label="Open Grimoire client"
         ></a>
       </div>
 
@@ -169,6 +192,7 @@
         <iframe
           class="hidden sm:block w-xl md:w-3xl h-[630px] rounded-xl shadow-lg transition duration-500 opacity-90 hover:opacity-100 hover:z-20"
           :src="url"
+          loading="lazy"
           title="the Jumble client"
         >
         </iframe>
@@ -196,28 +220,52 @@
       </div>
 
       <!-- Screenshot -->
-      <img
-        class="h-120 absolute right-0 top-0 rounded-xl transition duration-500 opacity-90 hover:opacity-100 hover:z-20 cursor-pointer"
-        @click="window.open('https://www.amethyst.social/')"
-        src="/screenshots/amethyst.png"
-        title="the Amethyst client"
-      />
+      <a
+        href="https://ditto.pub/"
+        target="_blank"
+        class="absolute right-0 top-0 transition duration-500 opacity-90 hover:opacity-100 hover:z-20"
+        title="the Ditto client"
+      >
+        <img
+          class="h-120 w-auto max-w-none rounded-xl"
+          src="/screenshots/ditto.webp"
+          width="552"
+          height="1200"
+          alt="the Ditto client"
+        />
+      </a>
 
       <!-- Screenshot -->
-      <img
-        class="h-120 absolute right-20 top-10 rounded-xl transition duration-500 opacity-90 hover:opacity-100 hover:z-20"
-        @click="window.open('https://yakihonne.com/yakihonne-mobile-app')"
-        src="/screenshots/yakihonne2.png"
-        title="the Yakihonne client"
-      />
+      <a
+        href="https://graph.iris.to/"
+        target="_blank"
+        class="absolute right-20 top-10 transition duration-500 opacity-90 hover:opacity-100 hover:z-20"
+        title="the Iris social graph explorer"
+      >
+        <img
+          class="h-120 w-auto max-w-none rounded-xl"
+          src="/screenshots/iris-graph.webp"
+          width="552"
+          height="1200"
+          alt="the Iris social graph explorer"
+        />
+      </a>
 
       <!-- Screenshot -->
-      <img
-        class="h-120 absolute right-40 top-20 rounded-xl transition duration-500 opacity-90 hover:opacity-100 hover:z-20"
-        @click="window.open('https://nostur.com/')"
-        src="/screenshots/nostur.png"
-        title="the Nostur client"
-      />
+      <a
+        href="https://blobbi.pet/"
+        target="_blank"
+        class="absolute right-40 top-20 transition duration-500 opacity-90 hover:opacity-100 hover:z-20"
+        title="the Blobbi virtual pet"
+      >
+        <img
+          class="h-120 w-auto max-w-none rounded-xl"
+          src="/screenshots/blobbi.webp"
+          width="552"
+          height="1200"
+          alt="the Blobbi virtual pet"
+        />
+      </a>
     </section>
 
     <!-- Integration Subtitle -->
@@ -271,7 +319,7 @@
     <section class="px-6 max-w-6xl mx-auto mb-24">
       <div class="grid md:grid-cols-3 gap-10 text-center">
         <div class="flex flex-col items-center scroll-reveal-stagger">
-          <img src="/robots/gmnotes.png" class="h-52 mb-4 rounded" />
+          <img src="/robots/gmnotes.png" class="h-52 mb-4 rounded" alt="" loading="lazy" />
           <h3 class="font-semibold mb-2">Cryptographically signed notes</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300 max-w-lg">
             Nostr's single unit of information is a cryptographically signed note, these are created
@@ -279,7 +327,7 @@
           </p>
         </div>
         <div class="flex flex-col items-center scroll-reveal-stagger">
-          <img src="/robots/client.png" class="h-52 mb-4 rounded" />
+          <img src="/robots/client.png" class="h-52 mb-4 rounded" alt="" loading="lazy" />
           <h3 class="font-semibold mb-2">Smart clients as user agents</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300 max-w-lg">
             Clients are smart and act as agents for the users who install them. They decide which
@@ -288,7 +336,7 @@
           </p>
         </div>
         <div class="flex flex-col items-center scroll-reveal-stagger">
-          <img src="/robots/relayflasks.png" class="h-52 mb-4 rounded" />
+          <img src="/robots/relayflasks.png" class="h-52 mb-4 rounded" alt="" loading="lazy" />
           <h3 class="font-semibold mb-2">Relays as distribution centres</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300 max-w-lg">
             These are the servers that notes are published to and read from. They cannot change the
@@ -312,9 +360,9 @@
             <h3 class="font-semibold text-lg mb-1">A new paradigm for communication</h3>
             <p class="text-sm text-primary-lighter dark:text-gray-300 max-w-md">
               In Nostr, every user is represented by a secret number called a "key" and every
-              message carries a digital "signature" that proves its authorship authorship and
-              authenticity without the need for any authority to say so. This foundation of trust
-              enables the decentralized broadcasting of information.
+              message carries a digital "signature" that proves its authorship and authenticity
+              without the need for any authority to say so. This foundation of trust enables the
+              decentralized broadcasting of information.
             </p>
           </div>
         </div>
@@ -335,6 +383,8 @@
         <img
           :src="isDark ? '/robots/relayselection-dark.png' : '/robots/relayselection.png'"
           class="mb-4 mx-auto h-100 md:h-auto md:order-2"
+          alt=""
+          loading="lazy"
         />
         <div>
           <span
@@ -396,7 +446,7 @@
                 relay with your own rules.
               </p>
               <a
-                href="https://khatru.nostr.technology"
+                href="https://pkg.go.dev/fiatjaf.com/nostr/khatru"
                 class="inline-flex items-center text-primary dark:text-white font-medium"
                 target="_blank"
               >
@@ -414,6 +464,8 @@
         <img
           :src="isDark ? '/robots/feed-dark.png' : '/robots/feed.png'"
           class="mx-auto h-100 md:h-auto mb-4"
+          alt=""
+          loading="lazy"
         />
         <div>
           <span
@@ -450,6 +502,8 @@
         <img
           :src="isDark ? '/robots/underconstruction-dark.png' : '/robots/underconstruction.png'"
           class="mx-auto h-100 md:h-auto mb-4 md:order-2"
+          alt=""
+          loading="lazy"
         />
         <div>
           <span
@@ -489,7 +543,7 @@
                 censorship-resistant client, but its parameters are fluid.
               </p>
               <a
-                href="https://github.com/coracle-social/how-to-nostr/blob/master/04-relays-are-repositories.md#the-outbox-model-and-friends"
+                href="https://github.com/coracle-social/building-nostr/blob/master/content/book.md#the-outbox-model-and-friends"
                 class="inline-flex items-center text-primary dark:text-white font-medium"
                 target="_blank"
               >
@@ -545,6 +599,8 @@
           <img
             :src="isDark ? '/robots/sendmenotes-dark.png' : '/robots/sendmenotes.png'"
             class="mb-4 sm:h-70 md:h-auto block mx-auto"
+            alt=""
+            loading="lazy"
           />
           <h3 class="font-semibold mb-2">User chooses their outbox relays</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300">
@@ -564,6 +620,8 @@
           <img
             :src="isDark ? '/robots/shakeread-dark.png' : '/robots/shakeread.png'"
             class="mb-4 h-70 md:h-auto block mx-auto"
+            alt=""
+            loading="lazy"
           />
           <h3 class="font-semibold mb-2">Someone starts following</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300">
@@ -579,7 +637,7 @@
         <div
           class="border-2 shadow-lg border-secondary dark:border-dotcom-light rounded-xl p-5 scroll-reveal-stagger"
         >
-          <img src="/robots/relays.png" class="mb-4 h-70 block mx-auto" />
+          <img src="/robots/relays.png" class="mb-4 h-70 block mx-auto" alt="" loading="lazy" />
           <h3 class="font-semibold mb-2">Users can switch relays when needed</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300">
             If Patricia's current relay bans her or shuts down, she can easily switch to different
@@ -595,7 +653,7 @@
         <div
           class="border-2 shadow-lg border-secondary dark:border-dotcom-light rounded-xl p-5 scroll-reveal-stagger"
         >
-          <img src="/robots/clients.png" class="mb-4 h-70 block mx-auto" />
+          <img src="/robots/clients.png" class="mb-4 h-70 block mx-auto" alt="" loading="lazy" />
           <h3 class="font-semibold mb-2">Clients track relay changes</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300">
             Florian's client continuously monitors for updates to Patricia's relay list.
@@ -610,7 +668,7 @@
         <div
           class="border-2 shadow-lg border-secondary dark:border-dotcom-light rounded-xl p-5 scroll-reveal-stagger"
         >
-          <img src="/robots/collection.png" class="mb-4 h-70 block mx-auto" />
+          <img src="/robots/collection.png" class="mb-4 h-70 block mx-auto" alt="" loading="lazy" />
           <h3 class="font-semibold mb-2">Smart clients manage everything</h3>
           <p class="text-sm text-primary-lighter dark:text-gray-300">
             From the publisher side to the follower side clients behave smartly, keeping a local
@@ -726,9 +784,9 @@
               whatever reason decide to spread way too much, but this shouldn't be a problem either
               because people tend to follow many accounts with similar content and these will tend
               to share relays. Still, if it happens, it's cheap for native apps to open many
-              hundreds of WebSocket connections simultaneously (as they will be getting very few
-              data in each of those). For web apps that isn't so hard, but we can still go up to a
-              few hundreds without big problems. Regardless of any of that, in any complete enough
+              hundreds of WebSocket connections simultaneously (as they will be getting very little
+              data in each of those). For web apps that isn't so easy, but we can still go up to a
+              few hundred without big problems. Regardless of any of that, in any complete enough
               app that wants to display a "following feed" it's already necessary to store events in
               a local database, and that will make all these issues easy to deal with as you can do
               the event requests in batches instead of all at once.
@@ -814,7 +872,7 @@
             <p>Bluesky has many problems, the two most pronounced are:</p>
             <ol class="list-inside list-disc" role="list">
               <li>
-                Identity centralization: all accounts belong to <b>PLC</b>, a database ran by a
+                Identity centralization: all accounts belong to <b>PLC</b>, a database run by a
                 central entity that can censor at will — or, alternatively, they can belong to a DNS
                 domain, which is cumbersome, also censorable, risky and is not expected to be used
                 by many anyway;
@@ -863,9 +921,9 @@
             </p>
             <p>
               But basically the answer is the same as the question about scale: if users can go to
-              whatever relay they want we'll see relays ran by all sorts of people and entities.
+              whatever relay they want we'll see relays run by all sorts of people and entities.
               Running servers is very cheap, and a relay can run on a $5/mo server and house at
-              least a few thousand users. It's not hard to imagine relays ran by communities,
+              least a few thousand users. It's not hard to imagine relays run by communities,
               individuals who just want to be useful to others, big organizations wanting to gain
               good will with some parts of the public, but also companies, client makers, and, of
               course, dedicated entities who sell relay hosting for very cheap.
@@ -993,7 +1051,7 @@
         </h2>
         <p class="text-white text-sm mb-2">
           Remember when we said Nostr didn't have any owners or organizations that controlled it?
-          This is also not an official website of the protocol. It's ran by
+          This is also not an official website of the protocol. It's run by
           <a
             href="https://lnbits.com/"
             target="_blank"
@@ -1107,20 +1165,17 @@
           <span class="font-bold text-primary dark:text-white text-xl">nostr</span>
         </div>
         <div>
-          <h4 class="text-primary dark:text-white font-semibold mb-2">Resources</h4>
+          <h3 class="text-primary dark:text-white font-semibold mb-2">Resources</h3>
           <ul class="space-y-1">
             <li>
-              <a @click="showModal()" class="cursor-pointer hover:underline"></a>
-            </li>
-            <li>
-              <a target="_blank" href="https://nostrapps.com" class="hover:underline"
+              <a target="_blank" href="https://explore.nostr.org/apps/" class="hover:underline"
                 >Apps Directory</a
               >
             </li>
             <li>
               <a
                 target="_blank"
-                href="https://github.com/coracle-social/how-to-nostr/tree/master"
+                href="https://github.com/coracle-social/building-nostr"
                 class="hover:underline"
                 >The Book</a
               >
@@ -1144,8 +1199,9 @@
         </p>
         <div class="flex space-x-4 mt-2 md:mt-0">
           <a
-            href="https://npub.world/npub10efcj7x65z2ak6vd69xr8f2hvqwuaqrhlygl3yqa4y63hfvc02mqwzaeh3"
+            href="https://njump.me/npub10efcj7x65z2ak6vd69xr8f2hvqwuaqrhlygl3yqa4y63hfvc02mqwzaeh3"
             target="_blank"
+            aria-label="Nostr profile"
             class="hover:font-bold hover:text-lnbits-dark material-symbols-outlined"
             >raven</a
           >
@@ -1219,6 +1275,8 @@
 
     <script>
       function modalToggler() {
+        let modalRender
+
         return {
           showingModal: false,
 
@@ -1226,12 +1284,16 @@
             this.showingModal = true
             document.body.classList.add("overflow-hidden")
 
-            const modal = document.getElementById("modal")
-            if (modal.children.length === 0) {
-              const { renderModal } = await import("./main.js")
-              renderModal(modal, () => {
-                this.hideModal()
-              })
+            modalRender ||= import("./main.js").then(({ renderModal }) =>
+              renderModal(document.getElementById("modal"), () => this.hideModal())
+            )
+
+            try {
+              await modalRender
+            } catch (error) {
+              console.error("Failed to load the account modal:", error)
+              modalRender = undefined
+              this.hideModal()
             }
           },
 
@@ -1248,6 +1310,11 @@
       class="fixed flex items-center justify-center inset-0 w-full transition-opacity bg-grayish/80 items-center justify-center min-h-screen sm:h-fit z-40"
       x-show="showingModal"
       id="modal"
+      style="display: none"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Join Nostr"
+      @keydown.escape.window="hideModal()"
       x-transition:enter="transition ease-out duration-300"
       x-transition:enter-start="opacity-0"
       x-transition:enter-end="opacity-100"

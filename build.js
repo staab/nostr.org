@@ -22,4 +22,7 @@ esbuild
     sourcemap: "linked",
     format: "esm"
   })
-  .catch(e => console.error(e.message))
+  .catch(e => {
+    console.error(e.message)
+    process.exitCode = 1
+  })
